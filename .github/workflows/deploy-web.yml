@@ -1,0 +1,58 @@
+name: Web Sürümü Yayını (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    name: Web Arayüzünü Derle ve GitHub Pages'e Yayınla
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: pnpm kur
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Bağımlılıkları yükle
+        run: pnpm install --frozen-lockfile
+
+      - name: Çekirdek ve Web paketini derle
+        run: |
+          pnpm build:core
+          pnpm build:web
+
+      - name: GitHub Pages yapılandır
+        uses: actions/configure-pages@v5
+
+      - name: Web çıktısını yükle
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/web/dist
+
+      - name: GitHub Pages üzerine yayınla
+        id: deployment
+        uses: actions/deploy-pages@v4

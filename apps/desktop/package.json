@@ -1,0 +1,60 @@
+{
+  "name": "@namaz-vakti/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Namaz Vakti güvenli Electron masaüstü uygulaması (System Tray, Masaüstü Widget ve yerel bildirimler)",
+  "author": "Namaz Vakti Açık Kaynak Projesi",
+  "homepage": "https://github.com/muratmusta/namaz-vakti",
+  "license": "MIT",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node scripts/launch-electron.cjs",
+    "prepare:package": "node scripts/prepare-package.cjs",
+    "package:win": "pnpm prepare:package && node scripts/run-builder.cjs"
+  },
+  "build": {
+    "appId": "com.namazvakti.desktop",
+    "productName": "Namaz Vakti",
+    "directories": {
+      "output": "../../release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "!dist/**/*.map",
+      "web-dist/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Namaz Vakti",
+      "uninstallDisplayName": "Namaz Vakti",
+      "runAfterFinish": true,
+      "artifactName": "Namaz-Vakti-Setup-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "electron": "^34.2.0",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.7.3"
+  }
+}

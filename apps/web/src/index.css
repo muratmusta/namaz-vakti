@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+/*
+ * Namaz Vakti — OKLCH Dinamik Gökyüzü ve Çoklu Tema Tasarım Sistemi
+ * - data-theme="dynamic" + data-phase="dawn|morning|noon|afternoon|dusk|night"
+ * - data-theme="dark"    (Pillars / Linear dingin koyu tema)
+ * - data-theme="light"   (Fildişi / kağıt yüksek kontrastlı açık tema)
+ */
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-top: oklch(0.18 0.025 230);
+  --bg-bottom: oklch(0.12 0.015 255);
+  --bg-ambient: oklch(0.62 0.14 168 / 0.16);
+  --bg-ambient-2: oklch(0.75 0.13 80 / 0.08);
+  --surface-1: oklch(0.18 0.016 255 / 0.72);
+  --surface-2: oklch(0.22 0.018 255 / 0.65);
+  --surface-subtle: oklch(0.15 0.014 255 / 0.7);
+  --surface-hover: oklch(0.26 0.02 255 / 0.78);
+  --border-hairline: oklch(1 0 0 / 0.08);
+  --border-strong: oklch(1 0 0 / 0.16);
+  --text-1: oklch(0.97 0.005 240);
+  --text-2: oklch(0.77 0.015 245);
+  --text-3: oklch(0.6 0.015 250);
+  --accent: oklch(0.75 0.15 166);
+  --accent-fg: oklch(0.14 0.03 166);
+  --accent-soft: oklch(0.75 0.15 166 / 0.16);
+  --accent-ring: oklch(0.75 0.15 166 / 0.42);
+  --warm: oklch(0.8 0.15 78);
+  --warm-soft: oklch(0.8 0.15 78 / 0.15);
+  --warm-ring: oklch(0.8 0.15 78 / 0.4);
+  --arc-start: oklch(0.78 0.15 80);
+  --arc-end: oklch(0.74 0.15 166);
+  --shadow-card: 0 18px 44px -22px oklch(0 0 0 / 0.72);
+}
+
+/* Dinamik Gökyüzü Evreleri (Apple Weather / Lumy ilhamlı) */
+:root[data-theme="dynamic"][data-phase="dawn"] {
+  color-scheme: dark;
+  --bg-top: oklch(0.22 0.065 282);
+  --bg-bottom: oklch(0.13 0.035 268);
+  --bg-ambient: oklch(0.74 0.15 58 / 0.22);
+  --bg-ambient-2: oklch(0.62 0.16 300 / 0.18);
+  --accent: oklch(0.8 0.14 68);
+  --accent-fg: oklch(0.16 0.03 68);
+  --accent-soft: oklch(0.8 0.14 68 / 0.16);
+  --accent-ring: oklch(0.8 0.14 68 / 0.44);
+  --arc-start: oklch(0.74 0.16 310);
+  --arc-end: oklch(0.83 0.15 72);
+}
+
+:root[data-theme="dynamic"][data-phase="morning"] {
+  color-scheme: dark;
+  --bg-top: oklch(0.24 0.06 218);
+  --bg-bottom: oklch(0.14 0.03 238);
+  --bg-ambient: oklch(0.78 0.14 195 / 0.2);
+  --bg-ambient-2: oklch(0.82 0.14 88 / 0.16);
+  --accent: oklch(0.78 0.14 182);
+  --accent-fg: oklch(0.14 0.03 182);
+  --accent-soft: oklch(0.78 0.14 182 / 0.17);
+  --accent-ring: oklch(0.78 0.14 182 / 0.44);
+  --arc-start: oklch(0.84 0.15 86);
+  --arc-end: oklch(0.78 0.14 186);
+}
+
+:root[data-theme="dynamic"][data-phase="noon"] {
+  color-scheme: dark;
+  --bg-top: oklch(0.24 0.06 186);
+  --bg-bottom: oklch(0.13 0.03 215);
+  --bg-ambient: oklch(0.74 0.15 168 / 0.22);
+  --bg-ambient-2: oklch(0.76 0.12 215 / 0.15);
+  --accent: oklch(0.77 0.15 166);
+  --accent-fg: oklch(0.14 0.03 166);
+  --accent-soft: oklch(0.77 0.15 166 / 0.17);
+  --accent-ring: oklch(0.77 0.15 166 / 0.45);
+  --arc-start: oklch(0.84 0.15 92);
+  --arc-end: oklch(0.76 0.15 168);
+}
+
+:root[data-theme="dynamic"][data-phase="afternoon"] {
+  color-scheme: dark;
+  --bg-top: oklch(0.23 0.06 55);
+  --bg-bottom: oklch(0.13 0.025 255);
+  --bg-ambient: oklch(0.78 0.16 68 / 0.23);
+  --bg-ambient-2: oklch(0.68 0.15 35 / 0.15);
+  --accent: oklch(0.82 0.15 74);
+  --accent-fg: oklch(0.16 0.03 74);
+  --accent-soft: oklch(0.82 0.15 74 / 0.18);
+  --accent-ring: oklch(0.82 0.15 74 / 0.46);
+  --arc-start: oklch(0.84 0.15 84);
+  --arc-end: oklch(0.74 0.17 42);
+}
+
+:root[data-theme="dynamic"][data-phase="dusk"] {
+  color-scheme: dark;
+  --bg-top: oklch(0.22 0.07 345);
+  --bg-bottom: oklch(0.13 0.035 275);
+  --bg-ambient: oklch(0.72 0.17 32 / 0.24);
+  --bg-ambient-2: oklch(0.62 0.16 320 / 0.18);
+  --accent: oklch(0.78 0.16 38);
+  --accent-fg: oklch(0.15 0.03 38);
+  --accent-soft: oklch(0.78 0.16 38 / 0.18);
+  --accent-ring: oklch(0.78 0.16 38 / 0.46);
+  --arc-start: oklch(0.76 0.17 38);
+  --arc-end: oklch(0.68 0.16 305);
+}
+
+:root[data-theme="dynamic"][data-phase="night"] {
+  color-scheme: dark;
+  --bg-top: oklch(0.19 0.045 256);
+  --bg-bottom: oklch(0.11 0.022 264);
+  --bg-ambient: oklch(0.66 0.14 240 / 0.2);
+  --bg-ambient-2: oklch(0.72 0.13 172 / 0.14);
+  --accent: oklch(0.77 0.13 185);
+  --accent-fg: oklch(0.13 0.025 185);
+  --accent-soft: oklch(0.77 0.13 185 / 0.16);
+  --accent-ring: oklch(0.77 0.13 185 / 0.42);
+  --arc-start: oklch(0.76 0.12 245);
+  --arc-end: oklch(0.82 0.13 180);
+}
+
+/* Aydınlık Mod (Fildişi / Yüksek Kontrast) */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-top: oklch(0.975 0.009 95);
+  --bg-bottom: oklch(0.942 0.015 170);
+  --bg-ambient: oklch(0.72 0.12 166 / 0.14);
+  --bg-ambient-2: oklch(0.82 0.12 78 / 0.13);
+  --surface-1: oklch(1 0 0 / 0.8);
+  --surface-2: oklch(0.985 0.004 240 / 0.9);
+  --surface-subtle: oklch(0.945 0.008 240 / 0.72);
+  --surface-hover: oklch(0.92 0.01 240 / 0.85);
+  --border-hairline: oklch(0.2 0.02 250 / 0.09);
+  --border-strong: oklch(0.2 0.02 250 / 0.17);
+  --text-1: oklch(0.19 0.02 255);
+  --text-2: oklch(0.4 0.02 250);
+  --text-3: oklch(0.54 0.018 250);
+  --accent: oklch(0.47 0.13 166);
+  --accent-fg: oklch(0.99 0.004 166);
+  --accent-soft: oklch(0.47 0.13 166 / 0.12);
+  --accent-ring: oklch(0.47 0.13 166 / 0.35);
+  --warm: oklch(0.55 0.15 62);
+  --warm-soft: oklch(0.72 0.15 70 / 0.16);
+  --warm-ring: oklch(0.6 0.15 65 / 0.38);
+  --arc-start: oklch(0.66 0.16 68);
+  --arc-end: oklch(0.48 0.13 166);
+  --shadow-card: 0 14px 34px -20px oklch(0.2 0.03 240 / 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  color: var(--text-1);
+  background-color: var(--bg-bottom);
+  background-image:
+    radial-gradient(ellipse 85% 55% at 50% -10%, var(--bg-ambient), transparent 70%),
+    radial-gradient(circle at 92% 18%, var(--bg-ambient-2), transparent 50%),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+  min-height: 100vh;
+  transition: background-color 450ms ease, color 300ms ease;
+}
+
+/* Sayısal titremeyi önleyen tablo rakamları */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tasarım Sistemi Yüzey Yardımcıları */
+.glass-panel {
+  background-color: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(18px);
+}
+
+.glass-subtle {
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border-hairline);
+}
+
+.text-skin-1 {
+  color: var(--text-1);
+}
+
+.text-skin-2 {
+  color: var(--text-2);
+}
+
+.text-skin-3 {
+  color: var(--text-3);
+}
+
+/* Özel Masaüstü Başlık Çubuğu ve Widget Sürükleme Bölgeleri */
+.titlebar-drag,
+.widget-drag {
+  -webkit-app-region: drag;
+}
+
+.titlebar-no-drag,
+.widget-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Masaüstü Widget Kipi (?view=widget): Şeffaf çerçevesiz cam pencere */
+html.widget-mode,
+html.widget-mode body {
+  background: transparent !important;
+  background-image: none !important;
+  min-height: 0 !important;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* İnce modern kaydırma çubuğu */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-3);
+}

@@ -1,0 +1,43 @@
+name: Sürekli Doğrulama (CI)
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  verify:
+    name: Test, Tip Kontrolü ve Derleme (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: pnpm kur
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Bağımlılıkları yükle
+        run: pnpm install --frozen-lockfile
+
+      - name: Çekirdek birim testlerini çalıştır
+        run: pnpm test
+
+      - name: Tüm paketleri derle
+        run: pnpm build
+
+      - name: Tip kontrolü yap
+        run: pnpm typecheck

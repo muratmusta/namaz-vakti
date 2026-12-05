@@ -1,0 +1,36 @@
+{
+  "name": "namaz-vakti-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Masaüstü, Web ve Mobil (App Store / Google Play) uyumlu açık kaynaklı Namaz Vakti uygulaması",
+  "homepage": "https://muratmusta.github.io/namaz-vakti/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muratmusta/namaz-vakti.git"
+  },
+  "license": "MIT",
+  "packageManager": "pnpm@10.20.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build:core": "pnpm --filter @namaz-vakti/core build",
+    "build:web": "pnpm --filter @namaz-vakti/web build",
+    "build:desktop": "pnpm --filter @namaz-vakti/desktop build",
+    "build": "pnpm build:core && pnpm build:web && pnpm build:desktop",
+    "dev:web": "pnpm --filter @namaz-vakti/core build && pnpm --filter @namaz-vakti/web dev",
+    "dev:desktop": "pnpm build && pnpm --filter @namaz-vakti/desktop start",
+    "package:win": "pnpm build && pnpm --filter @namaz-vakti/desktop package:win",
+    "test": "pnpm --filter @namaz-vakti/core test",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "electron",
+      "esbuild"
+    ]
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}
